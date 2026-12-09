@@ -5,6 +5,11 @@ All notable changes to this project are recorded here. Versions follow
 
 ## Unreleased
 
+## 0.1.1
+
+- Update `serde`, `serde_core` and `serde_derive` from 1.0.229 to 1.0.230.
+  1.0.229 was yanked from crates.io. No change in behaviour or output.
+
 ## 0.1.0
 
 First release.

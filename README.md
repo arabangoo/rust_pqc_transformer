@@ -15,7 +15,7 @@ This document is the **complete developer manual** for the library. It covers wh
 5. CycloneDX 1.7, ECMA-424 (the CBOM format written and read) - https://cyclonedx.org/docs/1.7/json/
 6. Cost of Delay for Post-Quantum Migration: Putting Classical and Harvest-Now-Decrypt-Later Risk on One Ordered List (why key establishment comes before signatures in the report) - https://arxiv.org/abs/2610.09029
 
-**Status.** Version 0.1.0, published on PyPI as [`rust_pqc_transformer`](https://pypi.org/project/rust_pqc_transformer/). Facts about standards were checked on 2026-12-08. Versions and dates will age.
+**Status.** Version 0.1.1, published on PyPI as [`rust_pqc_transformer`](https://pypi.org/project/rust_pqc_transformer/). Facts about standards were checked on 2026-12-08. Versions and dates will age.
 
 ---
 
@@ -152,7 +152,7 @@ The crate is not published on crates.io. Use it as a Rust dependency from Git, p
 
 ```toml
 [dependencies]
-rust_pqc_transformer = { git = "https://github.com/arabangoo/rust_pqc_transformer", tag = "v0.1.0" }
+rust_pqc_transformer = { git = "https://github.com/arabangoo/rust_pqc_transformer", tag = "v0.1.1" }
 ```
 
 | Feature | Default | Adds |
@@ -416,7 +416,7 @@ An observation:
 {
   "id": "obs-f0f899eccc11eaa8",
   "kind": "file-present",
-  "collector": "pqct/0.1.0 certificate",
+  "collector": "pqct/0.1.1 certificate",
   "path": "estate/etc/ssl/server.crt",
   "line": 1,
   "source_digest": "2385dc3e10f39c94faf2fb5cba318d5cb67f727ece57d5474c1693369040f568",
@@ -600,7 +600,7 @@ except ValueError as e:
 ```bash
 pip install maturin
 maturin develop --release      # build and install into the current virtual environment
-maturin build --release        # target/wheels/rust_pqc_transformer-0.1.0-cp39-abi3-<platform>.whl
+maturin build --release        # target/wheels/rust_pqc_transformer-0.1.1-cp39-abi3-<platform>.whl
 ```
 
 ---
