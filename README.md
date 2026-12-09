@@ -15,7 +15,7 @@ This document is the **complete developer manual** for the library. It covers wh
 5. CycloneDX 1.7, ECMA-424 (the CBOM format written and read) - https://cyclonedx.org/docs/1.7/json/
 6. Cost of Delay for Post-Quantum Migration: Putting Classical and Harvest-Now-Decrypt-Later Risk on One Ordered List (why key establishment comes before signatures in the report) - https://arxiv.org/abs/2610.09029
 
-**Status.** Version 0.1.0. Not yet published to PyPI. Facts about standards were checked on 2026-12-08. Versions and dates will age.
+**Status.** Version 0.1.0, published on PyPI as [`rust_pqc_transformer`](https://pypi.org/project/rust_pqc_transformer/). Facts about standards were checked on 2026-12-08. Versions and dates will age.
 
 ---
 
@@ -106,6 +106,10 @@ Here is a run over an nginx configuration, an `sshd_config` and one RSA certific
 
 ### Python
 
+```bash
+pip install rust_pqc_transformer
+```
+
 ```python
 import json
 import rust_pqc_transformer as pqct
@@ -140,15 +144,15 @@ fn main() -> rust_pqc_transformer::Result<()> {
 ## 3. Installation and Cargo Features
 
 ```bash
-pip install rust_pqc_transformer          # Python wheel, once published (abi3, Python 3.9 or later)
+pip install rust_pqc_transformer          # Python wheel (abi3, Python 3.9 or later)
 cargo build --release --features cli      # command line tool: target/release/pqct
 ```
 
-Until a crates.io release exists, use it as a Rust dependency from Git:
+The crate is not published on crates.io. Use it as a Rust dependency from Git, pinned to a release tag:
 
 ```toml
 [dependencies]
-rust_pqc_transformer = { git = "https://github.com/arabangoo/rust_pqc_transformer" }
+rust_pqc_transformer = { git = "https://github.com/arabangoo/rust_pqc_transformer", tag = "v0.1.0" }
 ```
 
 | Feature | Default | Adds |
@@ -541,6 +545,19 @@ pqct judge other-tool-cbom.json --policy us-federal-hva --at 2030-06-30 --json v
 
 ## 11. Python Bindings
 
+### Installation
+
+```bash
+# From PyPI: a prebuilt abi3 wheel, no Rust toolchain needed (Python 3.9 or later)
+pip install rust_pqc_transformer
+```
+
+Prebuilt wheels cover Linux x86_64 and aarch64 (manylinux), Windows x64, and macOS x86_64 and arm64. On other platforms pip builds from the source distribution, which needs a Rust toolchain.
+
+The wheel contains the Python module only. The `pqct` command line tool is not in it; build that with `cargo build --release --features cli`.
+
+### API
+
 ```python
 import json
 import rust_pqc_transformer as pqct
@@ -578,10 +595,11 @@ except ValueError as e:
 - The scan releases the GIL.
 - The wheel includes type stubs (`rust_pqc_transformer.pyi`) and `py.typed`.
 
-Build the wheel from source:
+### Building from source
 
 ```bash
 pip install maturin
+maturin develop --release      # build and install into the current virtual environment
 maturin build --release        # target/wheels/rust_pqc_transformer-0.1.0-cp39-abi3-<platform>.whl
 ```
 
